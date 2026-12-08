@@ -648,6 +648,7 @@
   ].join('\n');
 
   function convertNewline(text, mode) {
+    if (text === '') return '';
     var lines = String(text).split(/\r\n|\r|\n/);
     return lines.map(function (line) {
       var bare = line.replace(/\u2800/g, '');
