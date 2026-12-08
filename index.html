@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261208a">
+<link rel="stylesheet" href="styles.css?v=20261208b">
 </head>
 <body>
 <div class="wrap">
@@ -206,6 +206,7 @@
             <span class="count" id="outCount">0자</span>
           </div>
           <textarea id="nlOutput" spellcheck="false" readonly placeholder="여기에 변환된 문장이 나와요."></textarea>
+          <p class="filled" id="filledNote" hidden></p>
 
           <div class="mode-row" role="radiogroup" aria-label="변환 방식">
             <label class="mode"><input type="radio" name="nlMode" value="basic" checked><span><b>빈 줄만 살리기</b><small>보통은 이걸로 충분해요</small></span></label>
@@ -227,8 +228,8 @@
       <div class="card how">
         <h3>이렇게 쓰면 돼요</h3>
         <ol>
-          <li>인스타·스레드에 올릴 문장을 <b>왼쪽에 붙여 넣어요.</b></li>
-          <li>오른쪽 결과가 자동으로 바뀌어요. <b>복사하기</b>를 눌러요.</li>
+          <li>인스타·스레드에 올릴 문장을 <b>원본 칸에</b> 붙여 넣어요.</li>
+          <li><b>변환 결과</b>가 저절로 바뀌어요. <b>복사하기</b>를 눌러요.</li>
           <li>인스타·스레드에 붙여 넣으면 <b>빈 줄이 그대로</b> 남아요.</li>
         </ol>
         <p class="hint">빈 줄이 두 칸 이상일 때도 줄마다 채워 넣어요. 원본은 건드리지 않으니 마음 편히 붙여 보세요.</p>
@@ -291,6 +292,6 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=20261208a"></script>
+<script src="app.js?v=20261208b"></script>
 </body>
 </html>

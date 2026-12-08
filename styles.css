@@ -246,7 +246,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .mode small { display: block; font-size: 11px; color: var(--plum-soft); }
 .mode:has(input:checked) { border-color: var(--gold); background: color-mix(in srgb, var(--peach) 45%, var(--paper)); }
 .limit { margin-top: 12px; }
-.limit .bar { height: 6px; border-radius: 999px; background: var(--paper2); border: 1px solid var(--gold-line); overflow: hidden; }
+.filled { margin: 7px 0 0; font-size: 11.5px; color: var(--ok); font-weight: 600; }.limit .bar { height: 6px; border-radius: 999px; background: var(--paper2); border: 1px solid var(--gold-line); overflow: hidden; }
 .limit .bar span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s, background .2s; }
 .limit small { display: block; margin-top: 5px; font-size: 11px; color: var(--plum-soft); }
 .limit.over .bar span { background: var(--warn); }

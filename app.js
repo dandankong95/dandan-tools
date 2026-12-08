@@ -671,6 +671,13 @@
     limit.classList.toggle('over', over);
     var pct = Math.min(100, (outLen / IG_LIMIT) * 100);
     limitBar.style.width = pct + '%';
+
+    var blanks = raw ? raw.split(/\r\n|\r|\n/).filter(function (l) { return l.replace(/\u2800/g, '').trim() === ''; }).length : 0;
+    var note = $('#filledNote');
+    if (note) {
+      note.hidden = !(raw && blanks > 0);
+      note.textContent = '빈 줄 ' + blanks + '개를 보이지 않는 공백 문자로 채웠어요';
+    }
     if (!raw) {
       limitText.textContent = '인스타 캡션은 2,200자까지 · 스레드는 500자까지';
     } else if (outLen > IG_LIMIT) {
