@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>글자수 세기 · 사진 용량 줄이기 · 인스타 줄바꿈 — 단단콩 무료 도구 3종</title>
+<meta name="description" content="블로그 원고 글자수·키워드 체크, 사진 용량 줄이기(서버 전송 없이 브라우저에서), 인스타·스레드 줄바꿈 변환기. 회원가입 없이 무료로 쓰는 단단콩의 도구 3종.">
+<meta name="keywords" content="글자수 세기, 네이버 블로그 글자수, 공백 제외 글자수, 사진 용량 줄이기, 이미지 압축, 인스타 줄바꿈, 스레드 줄바꿈">
+<meta property="og:title" content="단단콩 무료 도구 3종 — 글자수 · 사진 용량 · 줄바꿈">
+<meta property="og:description" content="블로그 쓰는 날 가장 자주 쓰는 세 가지. 전부 브라우저 안에서만 돌아가요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#fbf3e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%233b2136'/%3E%3Cpath d='M41 15a19 19 0 1 0 8 26 15 15 0 0 1-8-26z' fill='%23e7cfa5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <span class="mark"><span class="dot"></span>DANDANKONG · FREE TOOLS</span>
+    <span class="date">무료 · 로그인 없음</span>
+  </header>
+
+  <section class="hero-card">
+    <svg class="moon" viewBox="0 0 200 200" aria-hidden="true"><path d="M131 18a82 82 0 1 0 51 110 66 66 0 0 1-51-110z" fill="currentColor"/></svg>
+    <p class="overline">FREE TOOLS · THREE</p>
+    <h1>블로그 쓰는 날,<br>가장 자주 쓰는 세 가지</h1>
+    <p class="lead">글자수 세고, 사진 줄이고, 인스타 줄바꿈 고치는 일. <b>전부 이 브라우저 안에서만</b> 돌아가요. 사진도 원고도 서버로 보내지 않습니다.</p>
+    <ul class="hero-tools">
+      <li><span>01</span>글자수·키워드</li>
+      <li><span>02</span>사진 용량</li>
+      <li><span>03</span>줄바꿈</li>
+    </ul>
+    <div class="hero-stats">
+      <span><b>3가지</b> 도구</span>
+      <span><b>0원</b> · 회원가입 없음</span>
+      <span><b>100%</b> 내 브라우저에서 처리</span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="도구 선택">
+    <button class="tab" role="tab" id="tab-chars" aria-controls="panel-chars" aria-selected="true" data-tool="chars" type="button"><span class="num">01</span><span>글자수·키워드</span></button>
+    <button class="tab" role="tab" id="tab-photo" aria-controls="panel-photo" aria-selected="false" tabindex="-1" data-tool="photo" type="button"><span class="num">02</span><span>사진 용량</span></button>
+    <button class="tab" role="tab" id="tab-newline" aria-controls="panel-newline" aria-selected="false" tabindex="-1" data-tool="newline" type="button"><span class="num">03</span><span>줄바꿈</span></button>
+  </nav>
+
+  <main>
+
+    <!-- ① 글자수 · 키워드 -->
+    <section class="panel" id="panel-chars" role="tabpanel" aria-labelledby="tab-chars">
+      <div class="panel-head">
+        <p class="eyebrow">01 · 글자수 · 키워드</p>
+        <h2>블로그 글자수 · 키워드 체크기</h2>
+        <p class="sub">원고를 붙여 넣으면 공백 포함·제외 글자수, 줄·문단 수, 원고지 매수, 사진 권장 컷수까지 한 번에. 필수 키워드를 넣으면 본문에 몇 번 나오는지도 세어 드려요.</p>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-head">
+            <label for="postText">원고 붙여 넣기</label>
+            <div class="mini-actions">
+              <button type="button" class="mini" id="samplePost">예시 넣기</button>
+              <button type="button" class="mini" id="clearPost">지우기</button>
+            </div>
+          </div>
+          <textarea id="postText" spellcheck="false" placeholder="네이버 블로그·체험단 원고를 그대로 붙여 넣어 보세요. 입력하는 순간 오른쪽 숫자가 같이 움직여요."></textarea>
+
+          <div class="kw-field">
+            <label for="keywordInput">필수 키워드 <small>쉼표로 구분 · 최대 5개</small></label>
+            <input id="keywordInput" type="text" placeholder="예: 체험단, 수분크림, 내돈내산">
+          </div>
+          <div id="kwList" class="kw-list">
+            <p class="hint">키워드를 넣으면 본문에 몇 번 나오는지, 너무 많지는 않은지 같이 봐 드려요.</p>
+          </div>
+        </div>
+
+        <aside class="card stats-card" aria-live="polite">
+          <div class="grid2">
+            <div class="stat wide"><span>공백 포함</span><b id="sWith">0</b><i>자</i></div>
+            <div class="stat wide"><span>공백 제외</span><b id="sNoSpace">0</b><i>자</i></div>
+            <div class="stat"><span>줄</span><b id="sLines">0</b></div>
+            <div class="stat"><span>문단</span><b id="sPara">0</b></div>
+            <div class="stat"><span>원고지</span><b id="sSheets">0</b><i>매</i></div>
+            <div class="stat"><span>읽는 시간</span><b id="sRead">0</b><i>분</i></div>
+          </div>
+
+          <div class="photo-rec">
+            <span class="tag">사진 권장</span>
+            <p>이 분량이면 <b id="sPhoto">—</b>이에요.</p>
+            <small>글 1,500자 + 사진 10컷은 블로그 상위노출에서 자주 이야기되는 기준이에요.</small>
+          </div>
+
+          <ul class="checks" id="checkList">
+            <li data-check="len"><span class="mk">·</span><span><b>1,500자 이상</b><em></em></span></li>
+            <li data-check="para"><span class="mk">·</span><span><b>문단 5개 이상</b><em></em></span></li>
+            <li data-check="kw"><span class="mk">·</span><span><b>필수 키워드 3회 이상</b><em></em></span></li>
+            <li data-check="over"><span class="mk">·</span><span><b>키워드 과다 사용 없음</b><em></em></span></li>
+          </ul>
+
+          <button type="button" class="btn ghost block" id="copyStats">측정 결과 복사</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ② 사진 용량 -->
+    <section class="panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo" hidden>
+      <div class="panel-head">
+        <p class="eyebrow">02 · 사진 용량</p>
+        <h2>사진 용량 줄이기</h2>
+        <p class="sub">해상도와 품질만 고르면 블로그에 올리기 좋은 크기로 줄여 드려요. <b>사진은 서버로 가지 않습니다.</b> 브라우저 캔버스에서 줄여서 바로 내려받아요.</p>
+      </div>
+
+      <div class="photo-layout">
+        <div class="card settings-card">
+          <div class="field">
+            <label for="maxEdge">최대 긴 변</label>
+            <select id="maxEdge">
+              <option value="0">원본 크기 그대로</option>
+              <option value="2048">2048px</option>
+              <option value="1600">1600px</option>
+              <option value="1200" selected>1200px (블로그 추천)</option>
+              <option value="1000">1000px</option>
+              <option value="800">800px</option>
+              <option value="640">640px</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quality">품질 <b id="qValue">80%</b></label>
+            <input type="range" id="quality" min="30" max="100" step="5" value="80">
+            <div class="range-scale"><span>용량 작게</span><span>화질 좋게</span></div>
+          </div>
+
+          <div class="field">
+            <label for="format">저장 형식</label>
+            <select id="format">
+              <option value="image/jpeg" selected>JPG · 가장 무난해요</option>
+              <option value="image/webp">WebP · 더 작아져요</option>
+              <option value="image/png">PNG · 투명 배경 유지</option>
+            </select>
+            <p class="field-note" id="formatNote">JPG는 투명한 부분이 흰색으로 채워져요.</p>
+          </div>
+
+          <div class="presets">
+            <span>빠른 설정</span>
+            <div class="preset-row">
+              <button type="button" data-preset="blog">블로그 1200</button>
+              <button type="button" data-preset="insta">인스타 1080</button>
+              <button type="button" data-preset="sns">카톡 800</button>
+              <button type="button" data-preset="thumb">썸네일 640</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card drop-card">
+          <label class="drop" id="drop" for="fileInput">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="20" r="3.4" fill="currentColor"/><path d="M9 34l10-9 7 6 5-4 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <b>사진을 끌어다 놓거나 눌러서 고르기</b>
+            <small>여러 장 한 번에 · JPG · PNG · WebP (브라우저가 열 수 있는 형식)</small>
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          </label>
+          <p class="privacy"><span aria-hidden="true">🔒</span> 서버 전송 없음 · 창을 닫으면 사진은 사라져요</p>
+
+          <div class="summary" id="summary" hidden>
+            <div><span>원본</span><b id="sumBefore">0KB</b></div>
+            <div><span>결과</span><b id="sumAfter">0KB</b></div>
+            <div class="save"><span>줄어든 양</span><b id="sumSaved">0%</b></div>
+            <button type="button" class="btn primary small" id="downloadAll">전체 다운로드</button>
+          </div>
+
+          <div id="fileList" class="file-list"></div>
+          <p class="empty" id="emptyState">아직 고른 사진이 없어요. 사진을 넣으면 한 장씩 미리보기와 줄어든 용량이 나와요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 줄바꿈 -->
+    <section class="panel" id="panel-newline" role="tabpanel" aria-labelledby="tab-newline" hidden>
+      <div class="panel-head">
+        <p class="eyebrow">03 · 줄바꿈</p>
+        <h2>인스타 · 스레드 줄바꿈 변환기</h2>
+        <p class="sub">인스타에 붙이면 사라지는 빈 줄을 보이지 않는 공백 문자(<code>⠀</code>)로 채워 줄바꿈을 살려요. 붙여 넣으면 바로 변환되고, 복사해서 그대로 올리면 돼요.</p>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="card-head">
+            <label for="nlInput">원본</label>
+            <span class="count" id="inCount">0자</span>
+          </div>
+          <textarea id="nlInput" spellcheck="false" placeholder="인스타에 올릴 문장을 그대로 붙여 넣어 보세요.
+
+빈 줄도 그대로 넣으면 됩니다."></textarea>
+          <button type="button" class="mini" id="sampleNl">예시 넣기</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <label for="nlOutput">변환 결과</label>
+            <span class="count" id="outCount">0자</span>
+          </div>
+          <textarea id="nlOutput" spellcheck="false" readonly placeholder="여기에 변환된 문장이 나와요."></textarea>
+
+          <div class="mode-row" role="radiogroup" aria-label="변환 방식">
+            <label class="mode"><input type="radio" name="nlMode" value="basic" checked><span><b>빈 줄만 살리기</b><small>보통은 이걸로 충분해요</small></span></label>
+            <label class="mode"><input type="radio" name="nlMode" value="strong"><span><b>모든 줄 끝에 붙이기</b><small>줄바꿈이 아예 안 될 때</small></span></label>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="copyNl">복사하기</button>
+            <button type="button" class="btn ghost" id="undoNl">공백 문자 지우기</button>
+          </div>
+
+          <div class="limit">
+            <div class="bar"><span id="limitBar"></span></div>
+            <small id="limitText">인스타 캡션은 2,200자까지 · 스레드는 500자까지</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card how">
+        <h3>이렇게 쓰면 돼요</h3>
+        <ol>
+          <li>인스타·스레드에 올릴 문장을 <b>왼쪽에 붙여 넣어요.</b></li>
+          <li>오른쪽 결과가 자동으로 바뀌어요. <b>복사하기</b>를 눌러요.</li>
+          <li>인스타·스레드에 붙여 넣으면 <b>빈 줄이 그대로</b> 남아요.</li>
+        </ol>
+        <p class="hint">빈 줄이 두 칸 이상일 때도 줄마다 채워 넣어요. 원본은 건드리지 않으니 마음 편히 붙여 보세요.</p>
+      </div>
+    </section>
+
+    <!-- 관련 링크 -->
+    <section class="cta">
+      <p class="eyebrow">MADE BY 단단콩</p>
+      <h2>이 도구 만들면서 같이 쓰는 것들</h2>
+      <div class="links">
+        <a class="link-card" href="https://dandankong95.github.io/dandan-showroom/" target="_blank" rel="noopener">
+          <span class="badge">쇼룸</span>
+          <b>단단콩 디지털 템플릿 쇼룸</b>
+          <small>플래너 · 노션 · 엑셀 · 전자책 22종을 한 자리에</small>
+          <i>구경하기 →</i>
+        </a>
+        <a class="link-card" href="https://kmong.com/gig/884920" target="_blank" rel="noopener">
+          <span class="badge">크몽</span>
+          <b>2027 체험단 관리 플래너</b>
+          <small>마감이 겹치는 달에 쓰는 월간 · 주간 PDF · 10,000원</small>
+          <i>보러 가기 →</i>
+        </a>
+        <a class="link-card" href="https://dandankong95.github.io/dandan-pick/" target="_blank" rel="noopener">
+          <span class="badge">큐레이션</span>
+          <b>단단콩 픽</b>
+          <small>꿀템 · 숙소 · 레시피 — 직접 써 본 것만 골랐어요</small>
+          <i>보러 가기 →</i>
+        </a>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>자주 묻는 것</h2>
+      <details>
+        <summary>글자수는 어느 기준으로 세나요?</summary>
+        <p>공백 포함·제외를 함께 보여 드려요. 네이버 블로그 글쓰기 화면의 글자수와 같은 방식으로, 줄바꿈은 글자로 세지 않습니다. 원고지 매수는 200자 원고지 기준으로 공백을 뺀 글자수로 계산해요.</p>
+      </details>
+      <details>
+        <summary>사진이 서버로 올라가나요?</summary>
+        <p>아니요. 사진은 브라우저 안에서만 열리고 줄어들어요. 이 페이지는 사진을 어디에도 저장하거나 전송하지 않고, 창을 닫으면 바로 사라집니다.</p>
+      </details>
+      <details>
+        <summary>왜 인스타에서는 빈 줄이 사라지나요?</summary>
+        <p>인스타그램과 스레드는 연속된 줄바꿈을 하나로 합쳐서 보여 줘요. 빈 줄 자리에 눈에 보이지 않는 공백 문자(⠀)를 넣으면 '빈 줄'이 아닌 '글자 있는 줄'이 되어 그대로 남습니다.</p>
+      </details>
+      <details>
+        <summary>사진 용량이 오히려 커졌어요.</summary>
+        <p>이미 많이 줄여 둔 사진은 다시 저장하면서 커질 수 있어요. 그럴 땐 <b>원본 크기 그대로</b>에 품질을 70% 정도로 낮춰 보시고, 그래도 크면 원본을 쓰는 게 좋아요. 목록에 줄어든 비율이 마이너스로 표시됩니다.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p><b>단단콩의 무료 도구 3종</b> · 만든 사람 단단콩</p>
+    <p>이 페이지의 도구는 모두 무료예요. 원고와 사진은 어디에도 저장되지 않습니다.</p>
+    <p class="fine">© 2026 단단콩 · <a href="https://dandankong95.github.io/dandankong-office/" target="_blank" rel="noopener">비서실</a></p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
